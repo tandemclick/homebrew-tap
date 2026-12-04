@@ -1,0 +1,30 @@
+name: Bump cask version
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the version from the signed update feed
+        id: feed
+        run: |
+          payload=$(curl -fsSL https://shadowcursor.com/updates/macos.txt | cut -d. -f1 | tr '_-' '/+')
+          while [ $(( ${#payload} % 4 )) -ne 0 ]; do payload="$payload="; done
+          version=$(printf '%s' "$payload" | base64 -d | jq -r .version)
+          [[ "$version" =~ ^[0-9]+(\.[0-9]+)+$ ]] || { echo "unexpected version: $version"; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Update the cask
+        env:
+          VERSION: ${{ steps.feed.outputs.version }}
+        run: |
+          sed -i -E "s/^  version \"[^\"]+\"/  version \"$VERSION\"/" Casks/shadowcursor.rb
+          if git diff --quiet; then exit 0; fi
+          git config user.name ShadowCursor
+          git config user.email hello@shadowcursor.com
+          git commit -am "shadowcursor $VERSION"
+          git push
