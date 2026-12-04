@@ -1,5 +1,5 @@
 cask "shadowcursor" do
-  version "1.1.17"
+  version "1.1.20"
   sha256 :no_check
 
   url "https://shadowcursor.com/downloads/ShadowCursor-macOS.dmg"
