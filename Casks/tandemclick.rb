@@ -1,14 +1,14 @@
-cask "shadowcursor" do
+cask "tandemclick" do
   version "1.1.21"
   sha256 :no_check
 
-  url "https://shadowcursor.com/downloads/ShadowCursor-macOS.dmg"
-  name "ShadowCursor"
+  url "https://tandemclick.com/downloads/ShadowCursor-macOS.dmg"
+  name "TandemClick"
   desc "Own cursor, keyboard and clipboard for AI agents in background windows"
-  homepage "https://shadowcursor.com/"
+  homepage "https://tandemclick.com/"
 
   livecheck do
-    url "https://shadowcursor.com/updates/macos.txt"
+    url "https://tandemclick.com/updates/macos.txt"
     strategy :page_match do |page|
       payload = page.strip.split(".").first.tr("-_", "+/").unpack1("m")
       JSON.parse(payload)["version"]
@@ -21,8 +21,8 @@ cask "shadowcursor" do
   app "ShadowCursor.app"
 
   caveats <<~EOS
-    Open ShadowCursor once to allow Accessibility and Screen Recording
+    Open TandemClick once to allow Accessibility and Screen Recording
     and to connect your AI client. 7 days free, then a subscription:
-      https://shadowcursor.com/#pricing
+      https://tandemclick.com/#pricing
   EOS
 end
