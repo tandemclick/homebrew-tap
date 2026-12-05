@@ -2,7 +2,7 @@ cask "tandemclick" do
   version "1.1.28"
   sha256 :no_check
 
-  url "https://tandemclick.com/downloads/ShadowCursor-macOS.dmg"
+  url "https://tandemclick.com/downloads/TandemClick-macOS.dmg"
   name "TandemClick"
   desc "Own cursor, keyboard and clipboard for AI agents in background windows"
   homepage "https://tandemclick.com/"
