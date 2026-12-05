@@ -1,5 +1,5 @@
 cask "tandemclick" do
-  version "1.1.28"
+  version "1.1.30"
   sha256 :no_check
 
   url "https://tandemclick.com/downloads/TandemClick-macOS.dmg"
@@ -18,7 +18,7 @@ cask "tandemclick" do
   auto_updates true
   depends_on macos: :sequoia
 
-  app "ShadowCursor.app"
+  app "TandemClick.app"
 
   caveats <<~EOS
     Open TandemClick once to allow Accessibility and Screen Recording
