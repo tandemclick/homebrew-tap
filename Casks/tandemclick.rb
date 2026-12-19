@@ -1,5 +1,5 @@
 cask "tandemclick" do
-  version "1.1.42"
+  version "1.1.43"
   sha256 :no_check
 
   url "https://tandemclick.com/downloads/TandemClick-macOS.dmg"
